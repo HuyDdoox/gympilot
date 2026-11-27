@@ -7,6 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@gympilot/shared': fileURLToPath(new URL('../../packages/shared/src', import.meta.url)),
     },
   },
   server: {
