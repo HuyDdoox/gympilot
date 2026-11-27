@@ -73,17 +73,17 @@ export const UpcomingClassesCard: React.FC = () => {
             </div>
 
             {/* Class Details */}
-            <div className="flex-1 min-w-0">
-              <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate leading-snug">
+            <div className="flex-1 min-w-0 pr-1">
+              <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-1">
                 {item.title}
               </h4>
-              <div className="flex items-center gap-1 text-[11px] text-slate-500 mt-0.5">
+              <div className="flex items-center gap-1.5 text-[11px] text-slate-600 mt-0.5">
                 <Clock className="w-3 h-3 text-emerald-500 shrink-0" />
-                <span className="truncate">{item.time}</span>
+                <span className="whitespace-nowrap">{item.time}</span>
               </div>
-              <div className="flex items-center gap-1 text-[11px] text-slate-400 mt-0.5">
+              <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
                 <User className="w-3 h-3 text-slate-400 shrink-0" />
-                <span className="truncate">{item.trainer}</span>
+                <span className="line-clamp-1">{item.trainer}</span>
               </div>
             </div>
 

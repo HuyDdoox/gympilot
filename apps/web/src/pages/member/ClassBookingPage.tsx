@@ -371,38 +371,38 @@ export const ClassBookingPage: React.FC = () => {
                       </div>
 
                       <div className="space-y-1.5 pt-2 border-t border-slate-100 text-xs text-slate-600">
-                        <div className="flex items-center justify-between">
-                          <span className="flex items-center gap-1.5 text-slate-500">
-                            <Clock className="w-3.5 h-3.5 text-emerald-500" />
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-1.5 text-slate-500 shrink-0">
+                            <Clock className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                             Thời gian:
                           </span>
-                          <strong className="text-slate-800">
+                          <strong className="text-slate-800 text-right">
                             {item.dayOfWeek}, {item.date} ({item.startTime} - {item.endTime})
                           </strong>
                         </div>
 
-                        <div className="flex items-center justify-between">
-                          <span className="flex items-center gap-1.5 text-slate-500">
-                            <User className="w-3.5 h-3.5 text-slate-400" />
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-1.5 text-slate-500 shrink-0">
+                            <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             Huấn luyện viên:
                           </span>
-                          <span className="font-semibold text-slate-800">{item.trainer}</span>
+                          <span className="font-semibold text-slate-800 text-right">{item.trainer}</span>
                         </div>
 
-                        <div className="flex items-center justify-between">
-                          <span className="flex items-center gap-1.5 text-slate-500">
-                            <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-1.5 text-slate-500 shrink-0">
+                            <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             Phòng học:
                           </span>
-                          <span className="text-slate-700">{item.room}</span>
+                          <span className="text-slate-700 text-right">{item.room}</span>
                         </div>
 
-                        <div className="flex items-center justify-between">
-                          <span className="flex items-center gap-1.5 text-slate-500">
-                            <Flame className="w-3.5 h-3.5 text-amber-500" />
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-1.5 text-slate-500 shrink-0">
+                            <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                             Tiêu hao ước tính:
                           </span>
-                          <span className="font-semibold text-amber-600">{item.caloriesBurned}</span>
+                          <span className="font-semibold text-amber-600 text-right">{item.caloriesBurned}</span>
                         </div>
                       </div>
                     </div>

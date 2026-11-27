@@ -47,7 +47,7 @@ export const FeaturedClassCard: React.FC<FeaturedClassCardProps> = ({ item }) =>
 
         <Link
           to="/member/class-booking"
-          className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white text-xs font-semibold shadow-xs shadow-orange-500/20 transition-all cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-bold shadow-xs shadow-emerald-600/20 transition-all cursor-pointer"
         >
           <span>Đặt lớp ngay</span>
           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
