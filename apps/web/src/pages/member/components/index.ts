@@ -1,7 +1,6 @@
 export * from './WelcomeHero';
 export * from './MembershipStatusCard';
 export * from './UpcomingClassesCard';
-export * from './QuickCheckInCard';
 export * from './WeeklyActivityCard';
 export * from './FeaturedClassesSection';
 export * from './FeaturedClassCard';
@@ -10,3 +9,4 @@ export * from './MembershipPlanCard';
 export * from './WhyChooseGymPilot';
 export * from './MemberTestimonials';
 export * from './FinalCTA';
+export * from './PaymentDetailModal';
