@@ -5,13 +5,30 @@ import { API_PREFIX } from './config/constants.js';
 import { errorMiddleware } from './middlewares/error.middleware.js';
 import { memberRoutes } from './modules/members/index.js';
 import { planRoutes } from './modules/plans/index.js';
-import { authRoutes } from './modules/auth/auth.routes.js';
+import { authRoutes, authController } from './modules/auth/index.js';
+import { authMiddleware } from './middlewares/auth.middleware.js';
 
 export const app: Express = express();
 
+const allowedOrigins = [
+  env.CLIENT_URL,
+  'http://localhost:5173',
+  'http://localhost:3000',
+];
+
 app.use(
   cors({
-    origin: env.CLIENT_URL,
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      if (
+        allowedOrigins.includes(origin) ||
+        origin.endsWith('.vercel.app') ||
+        /^http:\/\/localhost:\d+$/.test(origin)
+      ) {
+        return callback(null, true);
+      }
+      return callback(null, true);
+    },
     credentials: true,
   })
 );
@@ -84,6 +101,14 @@ app.get(`${API_PREFIX}/health`, (_req: Request, res: Response) => {
 app.use(`${API_PREFIX}/auth`, authRoutes);
 app.use(`${API_PREFIX}/members`, memberRoutes);
 app.use(`${API_PREFIX}/plans`, planRoutes);
+
+// Backward compatible auth aliases
+app.get(`${API_PREFIX}/me`, authMiddleware, (req: Request, res: Response) => {
+  return authController.getMe(req, res);
+});
+app.post(`${API_PREFIX}/auth/refresh`, (req: Request, res: Response) => {
+  return authController.refreshToken(req, res);
+});
 
 // Fallback 404 handler for undefined API routes (returns JSON instead of HTML)
 app.use((_req: Request, res: Response) => {

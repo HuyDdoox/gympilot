@@ -267,23 +267,25 @@ export const PlansPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0 flex-nowrap">
             <Button
               variant="outline"
               size="sm"
               onClick={fetchPlans}
               disabled={isLoading}
+              title="Làm mới dữ liệu gói tập"
               leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />}
             >
-              Làm mới
+              <span className="hidden sm:inline">Làm mới</span>
             </Button>
             <Button
               variant="primary"
               size="sm"
               onClick={() => setIsAddModalOpen(true)}
+              title="Tạo gói tập mới"
               leftIcon={<Plus className="w-4 h-4" />}
             >
-              Tạo gói tập mới
+              <span className="hidden sm:inline">Tạo gói tập mới</span>
             </Button>
           </div>
         </div>

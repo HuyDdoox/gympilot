@@ -30,7 +30,7 @@ async function main(): Promise<void> {
   const gym = await prisma.gym.upsert({
     where: { id: 'seed-gym-01' },
     update: {
-      name: 'GymPilot Boutique Studio',
+      name: 'Aura Fitness & Yoga Boutique',
       address: 'Số 123 Đường Nguyễn Thị Minh Khai, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh',
       phone: '0901234567',
       logoUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=200&auto=format&fit=crop&q=80',
@@ -39,7 +39,7 @@ async function main(): Promise<void> {
     },
     create: {
       id: 'seed-gym-01',
-      name: 'GymPilot Boutique Studio',
+      name: 'Aura Fitness & Yoga Boutique',
       address: 'Số 123 Đường Nguyễn Thị Minh Khai, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh',
       phone: '0901234567',
       logoUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=200&auto=format&fit=crop&q=80',
@@ -181,39 +181,39 @@ async function main(): Promise<void> {
   const plansData = [
     {
       id: 'seed-plan-monthly',
-      name: 'Gói Tháng Tiêu Chuẩn (Monthly Unlimited)',
+      name: 'Gói Tháng Tiêu Chuẩn (Silver Gym)',
       type: PlanType.MONTHLY,
-      price: 1200000,
+      price: 650000,
       durationDays: 30,
       totalSessions: null,
-      description: 'Tập không giới hạn tất cả các ngày trong tháng, sử dụng đầy đủ tiện ích tủ đồ và phòng tắm.',
+      description: 'Tập không giới hạn tất cả các ngày trong tháng, sử dụng đầy đủ tiện ích tủ đồ và phòng tắm nóng lạnh.',
       isActive: true,
     },
     {
       id: 'seed-plan-quarterly',
-      name: 'Gói Quý Hội Viên Vàng (Quarterly Premium)',
+      name: 'Gói Quý Hội Viên Vàng (Gold Yoga & Gym)',
       type: PlanType.QUARTERLY,
-      price: 3200000,
+      price: 1800000,
       durationDays: 90,
       totalSessions: null,
-      description: 'Tập không giới hạn 3 tháng, tặng kèm 2 buổi huấn luyện viên 1:1 định hướng lộ trình.',
+      description: 'Tập không giới hạn 3 tháng, tặng kèm 2 buổi huấn luyện viên 1:1 và tham gia tự do các lớp Yoga.',
       isActive: true,
     },
     {
       id: 'seed-plan-session-pack',
-      name: 'Thẻ 20 Buổi Pilates & HIIT (Session Pack)',
+      name: 'Thẻ 12 Buổi Pilates & HIIT (Flex Pack)',
       type: PlanType.SESSION_PACK,
-      price: 2000000,
+      price: 1200000,
       durationDays: 60,
-      totalSessions: 20,
-      description: 'Áp dụng cho 20 buổi học lớp nhóm có huấn luyện viên hướng dẫn, thời hạn 60 ngày.',
+      totalSessions: 12,
+      description: 'Áp dụng cho 12 buổi học lớp nhóm có huấn luyện viên hướng dẫn, thời hạn 60 ngày.',
       isActive: true,
     },
     {
       id: 'seed-plan-drop-in',
       name: 'Vé Lẻ Trải Nghiệm 1 Buổi (Drop-in Single)',
       type: PlanType.DROP_IN,
-      price: 150000,
+      price: 120000,
       durationDays: 1,
       totalSessions: 1,
       description: 'Vé tập trải nghiệm 1 buổi tự do hoặc tham gia 1 buổi học nhóm trong ngày.',
@@ -620,18 +620,13 @@ async function main(): Promise<void> {
   const checkInDate = new Date(now);
   checkInDate.setHours(8, 15, 0, 0);
 
-  await prisma.checkIn.upsert({
-    where: {
-      memberId_createdAt: {
-        memberId: checkInMember,
-        createdAt: checkInDate,
-      },
-    },
-    update: {
-      method: CheckInMethod.QR,
-      note: 'Hội viên tự quét mã QR tại quầy tiếp tân',
-    },
-    create: {
+  // Xóa check-in cũ nếu có để tránh trùng unique constraint (memberId, createdAt)
+  await prisma.checkIn.deleteMany({
+    where: { id: 'seed-checkin-01' },
+  });
+
+  await prisma.checkIn.create({
+    data: {
       id: 'seed-checkin-01',
       memberId: checkInMember,
       method: CheckInMethod.QR,

@@ -156,10 +156,10 @@ export const LoginPage: React.FC = () => {
               variant="primary"
               size="lg"
               isLoading={isSubmitting}
-              className="w-full justify-center bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-2.5 shadow-md shadow-emerald-500/20"
+              rightIcon={<ArrowRight className="w-4 h-4 shrink-0" />}
+              className="w-full justify-center bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-2.5 shadow-md shadow-emerald-500/20 whitespace-nowrap"
             >
-              <span>Đăng nhập hệ thống</span>
-              <ArrowRight className="w-4 h-4 ml-1.5" />
+              Đăng nhập hệ thống
             </Button>
           </form>
 

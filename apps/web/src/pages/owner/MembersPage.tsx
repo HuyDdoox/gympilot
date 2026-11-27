@@ -372,31 +372,34 @@ export const MembersPage: React.FC = () => {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2 shrink-0 flex-nowrap">
             <Button
               variant="outline"
               size="sm"
               onClick={fetchMembers}
               disabled={isLoading}
+              title="Làm mới dữ liệu"
               leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />}
             >
-              Làm mới
+              <span className="hidden sm:inline">Làm mới</span>
             </Button>
             <Button
               variant="outline"
               size="sm"
               onClick={() => setIsImportModalOpen(true)}
+              title="Nhập danh sách từ file CSV"
               leftIcon={<Upload className="w-3.5 h-3.5 text-emerald-600" />}
             >
-              Import CSV
+              <span className="hidden sm:inline">Import CSV</span>
             </Button>
             <Button
               variant="primary"
               size="sm"
               onClick={() => setIsAddModalOpen(true)}
+              title="Thêm hội viên mới"
               leftIcon={<Plus className="w-4 h-4" />}
             >
-              Thêm hội viên
+              <span className="hidden sm:inline">Thêm hội viên</span>
             </Button>
           </div>
         </div>

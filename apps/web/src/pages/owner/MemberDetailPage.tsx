@@ -208,29 +208,34 @@ export const MemberDetailPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <button
             onClick={() => navigate('/owner/members')}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors shrink-0 whitespace-nowrap"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Quay lại danh sách hội viên</span>
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline">Quay lại danh sách hội viên</span>
+            <span className="sm:hidden">Quay lại</span>
           </button>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 shrink-0 flex-nowrap">
             <Button
               variant="outline"
               size="sm"
               onClick={fetchMember}
               disabled={isLoading}
-              leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />}
+              title="Làm mới thông tin"
+              className="whitespace-nowrap shrink-0"
+              leftIcon={<RefreshCw className={`w-3.5 h-3.5 shrink-0 ${isLoading ? 'animate-spin' : ''}`} />}
             >
-              Làm mới
+              <span className="hidden sm:inline">Làm mới</span>
             </Button>
             <Button
               variant="primary"
               size="sm"
               onClick={() => setIsEditModalOpen(true)}
-              leftIcon={<Edit className="w-4 h-4" />}
+              title="Chỉnh sửa hồ sơ hội viên"
+              className="whitespace-nowrap shrink-0"
+              leftIcon={<Edit className="w-4 h-4 shrink-0" />}
             >
-              Chỉnh sửa hồ sơ
+              <span className="hidden sm:inline">Chỉnh sửa hồ sơ</span>
             </Button>
           </div>
         </div>

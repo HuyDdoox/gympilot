@@ -93,21 +93,23 @@ export const DashboardPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 shrink-0 flex-nowrap">
             <Link
               to="/owner/members"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
+              title="Quản lý hội viên"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors whitespace-nowrap shrink-0"
             >
-              <Users className="w-4 h-4 text-emerald-400" />
-              <span>Quản lý hội viên</span>
+              <Users className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span className="hidden sm:inline">Quản lý hội viên</span>
             </Link>
 
             <Link
               to="/owner/plans"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-xs transition-colors"
+              title="Tạo gói tập mới"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-xs transition-colors whitespace-nowrap shrink-0"
             >
-              <Plus className="w-4 h-4" />
-              <span>Tạo gói tập mới</span>
+              <Plus className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline">Tạo gói tập mới</span>
             </Link>
           </div>
         </div>

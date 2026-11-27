@@ -143,10 +143,10 @@ export const ForgotPasswordPage: React.FC = () => {
                 variant="primary"
                 size="lg"
                 isLoading={isSubmittingRequest}
-                className="w-full justify-center bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-2.5 shadow-md shadow-emerald-500/20"
+                leftIcon={<Send className="w-4 h-4 shrink-0" />}
+                className="w-full justify-center bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-2.5 shadow-md shadow-emerald-500/20 whitespace-nowrap"
               >
-                <Send className="w-4 h-4 mr-1.5" />
-                <span>Gửi yêu cầu khôi phục</span>
+                Gửi yêu cầu khôi phục
               </Button>
             </form>
           )}
@@ -197,10 +197,10 @@ export const ForgotPasswordPage: React.FC = () => {
                 variant="primary"
                 size="lg"
                 isLoading={isSubmittingConfirm}
-                className="w-full justify-center bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2.5 shadow-md"
+                leftIcon={<KeyRound className="w-4 h-4 shrink-0" />}
+                className="w-full justify-center bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2.5 shadow-md whitespace-nowrap"
               >
-                <KeyRound className="w-4 h-4 mr-1.5" />
-                <span>Cập nhật mật khẩu mới</span>
+                Cập nhật mật khẩu mới
               </Button>
             </form>
           )}
