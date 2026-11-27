@@ -61,16 +61,16 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
       <div className="flex items-center gap-3 sm:gap-4">
         {user ? (
           <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-sm">
-            <div className="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-semibold text-xs border border-emerald-500/30">
-              {user.fullName ? user.fullName.charAt(0).toUpperCase() : <User className="w-4 h-4" />}
-            </div>
-            <div className="hidden md:block text-left">
+            <div className="hidden md:block text-right">
               <p className="text-xs font-medium text-slate-200 leading-tight">
                 {user.fullName || user.email}
               </p>
               <span className="text-[10px] text-emerald-400 font-semibold uppercase">
                 {getRoleBadge(userRole)}
               </span>
+            </div>
+            <div className="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-semibold text-xs border border-emerald-500/30">
+              {user.fullName ? user.fullName.charAt(0).toUpperCase() : <User className="w-4 h-4" />}
             </div>
           </div>
         ) : (

@@ -28,20 +28,18 @@ export const memberNavigationData: {
     { id: 'nav-booking', label: 'Đặt lớp', to: '/member/class-booking', iconName: 'calendar-check' },
   ],
 
-  // Navigation when member IS logged in (Trang chủ, Lịch tập, Đặt lớp, Gói tập)
-  // Notice: 'Thanh toán' is removed from Header and moved into Member Profile.
+  // Navigation when member IS logged in (Trang chủ, Lịch tập, Đặt lớp)
+  // Notice: 'Gói tập' is removed from Header nav as requested; accessible via Member Profile.
   memberNav: [
     { id: 'nav-home', label: 'Trang chủ', to: '/', iconName: 'home' },
     { id: 'nav-schedule', label: 'Lịch tập', to: '/member/schedule', iconName: 'calendar' },
     { id: 'nav-booking', label: 'Đặt lớp', to: '/member/class-booking', iconName: 'calendar-check' },
-    { id: 'nav-plans', label: 'Gói tập', to: '/member/my-membership', iconName: 'layers' },
   ],
 
   mainNav: [
     { id: 'nav-home', label: 'Trang chủ', to: '/', iconName: 'home' },
     { id: 'nav-schedule', label: 'Lịch tập', to: '/member/schedule', iconName: 'calendar' },
     { id: 'nav-booking', label: 'Đặt lớp', to: '/member/class-booking', iconName: 'calendar-check' },
-    { id: 'nav-plans', label: 'Gói tập', to: '/member/my-membership', iconName: 'layers' },
   ],
 
   footerSections: [
@@ -53,7 +51,7 @@ export const memberNavigationData: {
         { label: 'Đặt lớp học theo ca', href: '/member/class-booking' },
         { label: 'Gói tập hội viên', href: '/member/my-membership' },
         { label: 'Hồ sơ & Thanh toán', href: '/member/profile?tab=payments' },
-        { label: 'Thẻ QR Check-in', href: '/member/my-qr' },
+        { label: 'Hồ sơ hội viên', href: '/member/profile' },
       ],
     },
     {

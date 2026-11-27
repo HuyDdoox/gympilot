@@ -32,7 +32,6 @@ import MemberDashboardPage from '@/pages/member/MemberDashboardPage';
 import ClassBookingPage from '@/pages/member/ClassBookingPage';
 import SchedulePage from '@/pages/member/SchedulePage';
 import MyMembershipPage from '@/pages/member/MyMembershipPage';
-import MyQrPage from '@/pages/member/MyQrPage';
 import MemberProfilePage from '@/pages/member/MemberProfilePage';
 
 // 404 Page
@@ -88,7 +87,6 @@ export const AppRoutes: React.FC = () => {
             <Route path="/member/my-membership" element={<MyMembershipPage defaultTab="plans" />} />
             {/* Redirect /member/payments directly to Member Profile payments tab */}
             <Route path="/member/payments" element={<Navigate to="/member/profile?tab=payments" replace />} />
-            <Route path="/member/my-qr" element={<MyQrPage />} />
             <Route path="/member/profile" element={<MemberProfilePage />} />
           </Route>
         </Route>

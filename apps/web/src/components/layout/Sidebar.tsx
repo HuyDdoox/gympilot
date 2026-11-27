@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
   Users,
+  User,
   CalendarDays,
   CreditCard,
   QrCode,
@@ -143,9 +144,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           roles: ['MEMBER', 'OWNER'],
         },
         {
-          title: 'Mã QR cá nhân',
-          to: '/member/my-qr',
-          icon: <QrCode className="w-4 h-4" />,
+          title: 'Hồ sơ & Hội viên',
+          to: '/member/profile',
+          icon: <User className="w-4 h-4" />,
           roles: ['MEMBER', 'OWNER'],
         },
       ],

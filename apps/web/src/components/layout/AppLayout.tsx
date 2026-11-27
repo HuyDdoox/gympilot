@@ -31,7 +31,7 @@ export const AppLayout: React.FC = () => {
       <Header onToggleSidebar={() => setIsMobileSidebarOpen(true)} />
 
       {/* Main Container with Sidebar & Content */}
-      <div className="flex flex-1 w-full max-w-[1600px] mx-auto">
+      <div className="flex flex-1 w-full max-w-[1600px] mx-auto items-start">
         {/* Navigation Sidebar */}
         <Sidebar
           isOpen={isMobileSidebarOpen}

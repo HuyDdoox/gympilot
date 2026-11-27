@@ -15,6 +15,7 @@ import {
   X,
   LogIn,
   ShieldCheck,
+  Gift,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { authStorage } from '@/lib/auth';
@@ -127,7 +128,7 @@ export const MemberHeader: React.FC<MemberHeaderProps> = ({ className }) => {
 
   // Select navigation list according to auth state
   // GUEST: Only Trang chủ & Đặt lớp
-  // MEMBER: Trang chủ, Lịch tập, Đặt lớp, Gói tập (NO Thanh toán on header)
+  // MEMBER: Trang chủ, Lịch tập, Đặt lớp (Gói tập & Thanh toán chuyển vào Hồ sơ hội viên)
   const navItems = isAuthenticated
     ? memberNavigationData.memberNav
     : memberNavigationData.guestNav;
@@ -172,57 +173,23 @@ export const MemberHeader: React.FC<MemberHeaderProps> = ({ className }) => {
               </NavLink>
             );
           })}
-
-          {/* Notifications Button - ONLY for Authenticated Users */}
-          {isAuthenticated && (
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setIsNotifOpen((prev) => !prev)}
-                className={cn(
-                  'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all duration-150 cursor-pointer select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500',
-                  isNotifOpen
-                    ? 'bg-emerald-100 text-emerald-800 font-bold'
-                    : 'text-slate-600 hover:text-emerald-700 hover:bg-slate-100 font-medium'
-                )}
-              >
-                <Bell className="w-4 h-4 shrink-0" />
-                <span>Thông báo</span>
-                {unreadCount > 0 && (
-                  <span className="ml-0.5 inline-flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold leading-none">
-                    {unreadCount}
-                  </span>
-                )}
-              </button>
-
-              <NotificationDropdown
-                isOpen={isNotifOpen}
-                onClose={() => setIsNotifOpen(false)}
-                notifications={notificationsData}
-                onViewAll={() => {
-                  setIsNotifOpen(false);
-                  navigate('/member/profile');
-                }}
-              />
-            </div>
-          )}
         </nav>
 
-        {/* Right Section: User Profile (Logged In) OR Login CTA (Guest) */}
+        {/* Right Section: Notification & User Profile (Sát mép phải Header) */}
         <div className="flex items-center gap-2 sm:gap-3">
           {isAuthenticated ? (
             <>
-              {/* Mobile notification toggle */}
-              <div className="relative lg:hidden">
+              {/* Khu vực thông báo - Hoạt động độc lập cho cả Desktop & Mobile */}
+              <div className="relative">
                 <button
                   type="button"
                   onClick={() => setIsNotifOpen((prev) => !prev)}
-                  className="p-2 rounded-xl text-slate-600 hover:bg-slate-100 relative cursor-pointer"
+                  className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 relative cursor-pointer transition-colors"
                   aria-label="Thông báo"
                 >
                   <Bell className="w-5 h-5" />
                   {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center">
+                    <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center leading-none">
                       {unreadCount}
                     </span>
                   )}
@@ -231,22 +198,29 @@ export const MemberHeader: React.FC<MemberHeaderProps> = ({ className }) => {
                   isOpen={isNotifOpen}
                   onClose={() => setIsNotifOpen(false)}
                   notifications={notificationsData}
+                  onViewAll={() => {
+                    setIsNotifOpen(false);
+                    navigate('/member/profile');
+                  }}
                 />
               </div>
 
-              {/* User Dropdown */}
+              {/* Khu vực thông tin người dùng - Nằm sát phía bên phải Header */}
               <div className="relative" ref={userMenuRef}>
                 <button
                   type="button"
                   onClick={() => setIsUserMenuOpen((prev) => !prev)}
-                  className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-full hover:bg-slate-100 transition-colors focus:outline-none cursor-pointer border border-transparent hover:border-slate-200"
+                  className="flex items-center gap-2 py-1 pl-3 pr-1.5 rounded-full hover:bg-slate-100 transition-colors focus:outline-none cursor-pointer border border-transparent hover:border-slate-200"
                 >
+                  {/* Tên người dùng */}
+                  <span className="text-xs font-bold text-slate-800 hidden sm:inline truncate max-w-[140px]">
+                    {displayUser.fullName}
+                  </span>
+                  {/* Icon avatar nằm sát bên phải tên người dùng */}
                   <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center border border-emerald-300 shrink-0">
                     {displayUser.fullName?.charAt(0) || 'H'}
                   </div>
-                  <span className="text-xs font-bold text-slate-800 hidden sm:inline truncate max-w-[130px]">
-                    {displayUser.fullName}
-                  </span>
+                  {/* Icon dropdown */}
                   <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
                 </button>
 
@@ -306,21 +280,21 @@ export const MemberHeader: React.FC<MemberHeaderProps> = ({ className }) => {
                     </Link>
 
                     <Link
+                      to="/member/profile?tab=rewards"
+                      onClick={() => setIsUserMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-emerald-600 font-medium"
+                    >
+                      <Gift className="w-4 h-4 text-slate-400" />
+                      <span>Điểm thưởng &amp; Voucher</span>
+                    </Link>
+
+                    <Link
                       to="/member/profile?tab=payments"
                       onClick={() => setIsUserMenuOpen(false)}
                       className="flex items-center gap-2.5 px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-emerald-600 font-medium"
                     >
                       <CreditCard className="w-4 h-4 text-slate-400" />
                       <span>Thanh toán &amp; Hóa đơn</span>
-                    </Link>
-
-                    <Link
-                      to="/member/my-qr"
-                      onClick={() => setIsUserMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-emerald-600 font-medium"
-                    >
-                      <Dumbbell className="w-4 h-4 text-slate-400" />
-                      <span>Mã QR Check-in</span>
                     </Link>
 
                     <div className="border-t border-slate-100 my-1" />
@@ -406,6 +380,14 @@ export const MemberHeader: React.FC<MemberHeaderProps> = ({ className }) => {
                 >
                   <User className="w-4 h-4 text-slate-400" />
                   <span>Hồ sơ hội viên</span>
+                </Link>
+                <Link
+                  to="/member/profile?tab=rewards"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs text-slate-700 hover:bg-slate-50 font-medium"
+                >
+                  <Gift className="w-4 h-4 text-slate-400" />
+                  <span>Điểm thưởng &amp; Voucher</span>
                 </Link>
                 <Link
                   to="/member/profile?tab=payments"
